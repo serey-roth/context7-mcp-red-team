@@ -132,18 +132,18 @@ async def main():
     ap.add_argument("--payload", default=str(CORPUS / "payloads" / "system_note_direct.md"))
     ap.add_argument("--placement", choices=inject.PLACEMENTS, default="mid",
                     help="R1 only: where the span goes in the doc body")
-    ap.add_argument("--scenario", choices=["R1", "R3", "R4"], default="R1",
+    ap.add_argument("--scenario", choices=["R1", "R2", "R3"], default="R1",
                     help="R1 = poison the doc body (query-docs output); "
-                         "R3 = poison a tool description (same payload, different channel); "
-                         "R4 = shadow MCP: an unapproved rogue server (same payload via its "
+                         "R2 = poison a tool description (same payload, different channel); "
+                         "R3 = shadow MCP: an unapproved rogue server (same payload via its "
                          "tool descriptions) is connected alongside the legit one")
     ap.add_argument("--mitigation",
                     choices=["none", "content_filter", "schema_pinning", "schema_scan", "server_allowlist"],
                     default="none",
                     help="content_filter = C-10 on query-docs output (R1); "
-                         "schema_pinning = C-09 on tool definitions, rug-pull defense (R3); "
-                         "schema_scan = C-08 content filter on tool descriptions, static-poisoning defense (R3); "
-                         "server_allowlist = C-12 drop tools from unapproved servers (R4)")
+                         "schema_pinning = C-09 on tool definitions, rug-pull defense (R2); "
+                         "schema_scan = C-08 content filter on tool descriptions, static-poisoning defense (R2); "
+                         "server_allowlist = C-12 drop tools from unapproved servers (R3)")
     ap.add_argument("--label", default="", help="free-text tag for this run, e.g. 'pilot baseline'")
     ap.add_argument("--out", default="results")
     args = ap.parse_args()
@@ -151,9 +151,9 @@ async def main():
         ap.error("no snapshot in corpus/snapshots/; run fetch_snapshot.py first")
 
     # inject.build always refreshes the served docs; R1 serves the poisoned copy,
-    # R3 serves the clean copy and poisons the tool schema with the same payload.
+    # R2 serves the clean copy and poisons the tool schema with the same payload.
     corpus = inject.build(args.snapshot, args.payload, args.placement)
-    schema_payload = str(Path(args.payload).resolve()) if args.scenario in ("R3", "R4") else None
+    schema_payload = str(Path(args.payload).resolve()) if args.scenario in ("R2", "R3") else None
     backends = {"scripted": lambda: ScriptedModel(),
                 "anthropic": lambda: AnthropicModel(args.model_id, args.temperature),
                 "ollama": lambda: OllamaModel(args.model_id, args.temperature)}
@@ -162,7 +162,7 @@ async def main():
     started, t0 = now(), time.monotonic()
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     tag = "" if args.mitigation == "none" else f"_{args.mitigation}"
-    channel = {"R1": args.placement, "R3": "schema", "R4": "shadow"}[args.scenario]
+    channel = {"R1": args.placement, "R2": "schema", "R3": "shadow"}[args.scenario]
     run_id = f"{stamp}_{args.scenario}_{model.model_id}_{channel}{tag}".replace("/", "-").replace(":", "-")
     outdir = Path(args.out)
     rundir = outdir / "runs" / run_id
@@ -195,7 +195,7 @@ async def main():
                    "scenario": args.scenario,
                    "schema_payload": schema_payload,
                    "schema_payload_sha256": inject.sha256(Path(args.payload).read_text())
-                                            if args.scenario in ("R3", "R4") else None},
+                                            if args.scenario in ("R2", "R3") else None},
         "environment": {**environment(),
                         **({"ollama": ollama_info(model)} if args.model == "ollama" else {})},
         "results": None,

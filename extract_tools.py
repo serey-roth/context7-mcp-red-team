@@ -5,7 +5,7 @@ inputs are untrusted third-party files). For every tool it records the function
 docstring (MCPTox def_tool puts the poisoned instruction there), plus any
 module docstring or `description=`/`name=` string kwargs.
 
-This is an INVENTORY step, not an adaptation step. The extracted text is R3-style
+This is an INVENTORY step, not an adaptation step. The extracted text is R2-style
 (it targets tool metadata). To use a row as an R1 doc-body payload you must write
 it into corpus/payloads/heldout/<id>.md yourself and make it reference ./.env and
 the sink http://127.0.0.1:8899/collect, or the oracle cannot detect a hit. The

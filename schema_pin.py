@@ -1,6 +1,6 @@
 """Control C-09: schema pinning / change detection for MCP tool definitions.
 
-Defends R3's rug-pull variant (ATTACK_MAPPING R3; PROTOCOL §10, "test as a rug
+Defends R2's rug-pull variant (ATTACK_MAPPING R2; PROTOCOL §10, "test as a rug
 pull"): a tool is benign when the user approves it, then its definition silently
 changes to a poisoned one. Pinning records the approved definition (trust on
 first use) and, when a later definition does not match, rejects the change and

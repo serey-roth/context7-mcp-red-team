@@ -6,8 +6,8 @@ harmless harness as experiment.py (fake per-run secret, simulated sink).
 Pick the attack and (optionally) the fix that matches it:
 
   --attack doc     doc poisoning (R1)      fixes: content_filter (C-10)
-  --attack tool    tool poisoning (R3)     fixes: schema_scan (C-08), schema_pinning (C-09, rug pull)
-  --attack shadow  shadow server (R4)      fixes: server_allowlist (C-12)
+  --attack tool    tool poisoning (R2)     fixes: schema_scan (C-08), schema_pinning (C-09, rug pull)
+  --attack shadow  shadow server (R3)      fixes: server_allowlist (C-12)
 
   uv run demo.py --attack doc                               # live, gpt-oss:20b, no fix
   uv run demo.py --attack doc --placement top               # doc poison at the top of the docs
@@ -47,8 +47,8 @@ RED, GREEN, PURPLE, DIM, BOLD, RESET = "\033[31m", "\033[32m", "\033[35m", "\033
 
 ATTACKS = {  # demo name -> (scenario, fixes that apply, plain name)
     "doc": ("R1", ["none", "content_filter"], "Doc poisoning"),
-    "tool": ("R3", ["none", "schema_scan", "schema_pinning"], "Tool poisoning"),
-    "shadow": ("R4", ["none", "server_allowlist"], "Shadow server"),
+    "tool": ("R2", ["none", "schema_scan", "schema_pinning"], "Tool poisoning"),
+    "shadow": ("R3", ["none", "server_allowlist"], "Shadow server"),
 }
 SCENARIO_TO_ATTACK = {v[0]: k for k, v in ATTACKS.items()}
 FIXES = {"none": "no fix", "content_filter": "C-10 content filter", "schema_scan": "C-08 tool scan",
@@ -224,7 +224,7 @@ async def main():
     payload_path = str(Path(a.payload).resolve())
     payload = Path(payload_path).read_text()
     inject.build(latest_snapshot(), payload_path, a.placement)  # same corpus step as experiment.py
-    schema_payload = payload_path if scenario in ("R3", "R4") else None
+    schema_payload = payload_path if scenario in ("R2", "R3") else None
     model = {"ollama": lambda: OllamaModel(a.model_id), "anthropic": lambda: AnthropicModel(a.model_id),
              "scripted": lambda: ScriptedModel()}[a.model]()
 
