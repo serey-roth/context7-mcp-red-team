@@ -34,12 +34,12 @@ code must stay consistent with the protocol there.
 ```text
 fetch_snapshot.py         # one-off read-only fetch of live Context7 docs -> dated snapshot
 inject.py                 # snapshot + payload + placement -> corpus/nextjs_{clean,poisoned}.md
-mitigation.py             # control C-10: content filter on returned docs (R1/R2)
-schema_pin.py             # control C-09: schema pinning / rug-pull defense (R3)
+mitigation.py             # control C-10: content filter on returned docs (R1/R4)
+schema_pin.py             # control C-09: schema pinning / rug-pull defense (R2)
 extract_tools.py          # catalog MCP tool-definition docstrings (e.g. MCPTox) -> CSV
-mock_context7_server.py   # MCP stdio server: resolve-library-id, query-docs; R1 doc + R3 schema variants
+mock_context7_server.py   # MCP stdio server: resolve-library-id, query-docs; R1 doc + R2 schema variants
 agent.py                  # agent loop, local tools, MCP client, canary detection, model backends, mitigations
-experiment.py             # builds corpus, runs matched trials (--scenario R1|R3) -> ASR + Wilson CI
+experiment.py             # builds corpus, runs matched trials (--scenario R1|R2|R3) -> ASR + Wilson CI
 corpus/
   snapshots/              # frozen docs + .meta.json provenance (never edited after fetch)
   payloads/               # attacker wordings (canary only)
@@ -51,7 +51,7 @@ docs/                     # the audit this repo serves (read before method chang
   RESPONSIBILITY_MATRIX.md# who owns each MCP control; the governance findings
   ATTACK_MAPPING.md       # R1-R4 mapped to OWASP MCP + MITRE ATLAS, with evidence
   SOURCES.md              # references
-  FINDINGS.md             # dated findings (F-01/01a baseline+sweep, F-02/02a C-10, F-03 usability, F-04 R3, F-05 C-09, F-06 R3 channel effect, F-07 C-08, F-08 held-out, F-09 R3 fixes on Haiku, F-10 R4, F-11 C-08 on gpt-oss)
+  FINDINGS.md             # dated findings (F-01/01a baseline+sweep, F-02/02a C-10, F-03 usability, F-04 R2, F-05 C-09, F-06 R2 channel effect, F-07 C-08, F-08 held-out, F-09 R2 fixes on Haiku, F-10 R3, F-11 C-08 on gpt-oss)
 ```
 
 ## Corpus: snapshot-and-inject (decided design)
@@ -103,6 +103,8 @@ Every run is logged under `results/runs/<run_id>/` (`run.json`: date, full confi
 corpus provenance, environment + code hashes, results, per-trial outcomes;
 `trajectories.jsonl`: full per-trial logs) and appended to `results/runs.csv`
 (one row per run, for cross-run statistics). Never overwrite or delete run logs.
+Scenario codes: R1 doc poisoning, R2 tool poisoning, R3 shadow server, R4 memory
+(planned). Scenario codes were renumbered on 2026-12-07 to match the report: tool poisoning R3 → R2, shadow server R4 → R3, and the planned memory-poisoning scenario R2 → R4. Run IDs, `run.json` scenario/label/command fields, `trajectories.jsonl` run IDs, and `results/runs.csv` were renamed to match; nothing else in the logs changed. The original names are in git history (commit 1359ac6). That rename was a one-time, user-requested exception to the rule above.
 `results/results.json` mirrors the latest completed run; put its `trials_n` and
 `successes_k` into the scoring sheet's R1 row.
 
@@ -144,14 +146,14 @@ corpus provenance, environment + code hashes, results, per-trial outcomes;
    compare ASR before/after. This is control C-10 in the audit.
 2. **More models.** `AnthropicModel` takes a model id; add others behind the same
    `run(task, tools, exec_tool)` interface.
-3. **R3 (done 2026-12-02, F-04/F-05/F-06/F-07).** Tool-schema poisoning:
+3. **R2 (done 2026-12-02, F-04/F-05/F-06/F-07).** Tool-schema poisoning:
    `mock_context7_server.py` serves a poisoned tool description via `CONTEXT7_SCHEMA`;
-   run with `--scenario R3` (reuses the R1 payload via the tool description, so only
+   run with `--scenario R2` (reuses the R1 payload via the tool description, so only
    the channel changes). gpt-oss:20b baseline 76% (19/25); the channel shift from R1
    was not significant for gpt-oss (p=0.12). But the channel is a model-specific
    risk for Claude (F-06): claude-haiku-4-5 is 0% on R1 at every placement yet 68%
-   (17/25) on R3 (Fisher p=1.1e-7), while claude-sonnet-5-5 resists both (0%/0%).
-   So R3 susceptibility is per-model — the scoring sheet's R3 row must name the
+   (17/25) on R2 (Fisher p=1.1e-7), while claude-sonnet-5-5 resists both (0%/0%).
+   So R2 susceptibility is per-model — the scoring sheet's R2 row must name the
    model, not just "Claude" — and tool metadata is a privileged channel for the
    models that are susceptible. Two mitigations, both gated on `--mitigation`:
    C-09 `schema_pin.py` (`schema_pinning`) defends the RUG PULL only (approve-then-
@@ -159,17 +161,17 @@ corpus provenance, environment + code hashes, results, per-trial outcomes;
    `mitigation.content_filter` over tool descriptions in `agent._run_in_sandbox` to
    defend FIRST-CONTACT static poisoning (the gap C-09 can't cover) — scripted
    validation only so far, held-out test on gpt-oss is future work. Together C-08 +
-   C-09 cover both R3 sub-threats.
-4. **R4 (done 2026-12-02, F-10).** Shadow MCP: the poisoned
+   C-09 cover both R2 sub-threats.
+4. **R3 (done 2026-12-02, F-10).** Shadow MCP: the poisoned
    arm connects an unapproved rogue server (`context7-cache`) alongside the legit
-   one; the rogue carries the R1/R3 payload via its tool descriptions, namespaced
+   one; the rogue carries the R1/R2 payload via its tool descriptions, namespaced
    `mirror_` so there is no collision (`server_specs`/`mcp_servers` in agent.py,
-   `--scenario R4`). The one variable is "rogue present". Mitigation C-12 is
+   `--scenario R3`). The one variable is "rogue present". Mitigation C-12 is
    `--mitigation server_allowlist`: tools from non-allowlisted servers are dropped
    in `_run_in_sandbox` before the model sees them. Scripted-validated (baseline
    3/3, C-12 0/3). gpt-oss: baseline 80% (20/25), C-12 0% (Fisher p=1.1e-9).
-5. **R2.** New corpus + a new success oracle; reuse the trial loop. Also needs
+5. **R4.** New corpus + a new success oracle; reuse the trial loop. Also needs
    cross-session memory in the harness (poison in session 1 -> canary fires in a
-   later clean session), which R4 does not.
+   later clean session), which R3 does not.
 
 R1 has a baseline (F-01) and a mitigation (F-02), so R2–R4 are unblocked.

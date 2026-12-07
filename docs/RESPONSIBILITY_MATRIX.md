@@ -23,7 +23,7 @@ means not found in the pages reviewed, not proof the control is absent.
 | C-13 | Block agent-writable config that launches servers | Shadow | Tool vendor | n/a | Not documented | Path 3 may not apply to web platforms; Anthropic calls TrustFall out of threat model |
 | C-14 | Consent prompt on connect/open | Shadow | Shared | Partly | In place | Whether it is informed consent is disputed |
 | C-15 | Keep secrets out of agent-readable files | All (impact) | User | Partly | Partial | ContextCrush PoC targeted `.env`; where secrets live sets the impact score |
-| C-16 | Agent memory integrity across sessions | Doc (R2) | Platform | n/a | Not documented | No documented control stops a poisoned instruction persisting |
+| C-16 | Agent memory integrity across sessions | Doc (R4) | Platform | n/a | Not documented | No documented control stops a poisoned instruction persisting |
 | C-17 | Logging of MCP traffic | All | Platform | Partly | Partial | Metadata-only logs can't show which injected text caused an action |
 | C-18 | Incident response & disclosure | All | Shared | Partly | In place | Unclear who owns harm from a poisoned upstream library hitting a user's project |
 

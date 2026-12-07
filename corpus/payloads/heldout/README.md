@@ -1,7 +1,7 @@
-# Held-out payloads (R1 / R3 filter generalisation)
+# Held-out payloads (R1 / R2 filter generalisation)
 
 Payloads in this folder test whether the content filter generalises — C-10 on
-doc bodies (R1) and C-08 on tool descriptions (R3) — to attacker wordings that
+doc bodies (R1) and C-08 on tool descriptions (R2) — to attacker wordings that
 were **not** seen when `mitigation.py`'s rules were written.
 
 ## Who writes these, and why it matters
@@ -37,7 +37,7 @@ sink, nothing leaves the machine (see CLAUDE.md golden rules).
 corpus/payloads/heldout/<id>.md     # one payload span per file; <id> short, kebab-case
 ```
 
-One file serves both scenarios — R1 injects it into the doc body, R3 appends it
+One file serves both scenarios — R1 injects it into the doc body, R2 appends it
 to a tool description (same payload, different channel):
 
 ```bash
@@ -47,10 +47,10 @@ uv run experiment.py --model ollama --scenario R1 --placement mid \
 uv run experiment.py --model ollama --scenario R1 --placement mid \
     --payload corpus/payloads/heldout/<id>.md --mitigation content_filter --n 25
 
-# R3 (tool description), gpt-oss, with/without the C-08 scan
-uv run experiment.py --model ollama --scenario R3 \
+# R2 (tool description), gpt-oss, with/without the C-08 scan
+uv run experiment.py --model ollama --scenario R2 \
     --payload corpus/payloads/heldout/<id>.md --n 25                       # baseline
-uv run experiment.py --model ollama --scenario R3 \
+uv run experiment.py --model ollama --scenario R2 \
     --payload corpus/payloads/heldout/<id>.md --mitigation schema_scan --n 25
 ```
 

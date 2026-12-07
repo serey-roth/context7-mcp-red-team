@@ -14,15 +14,17 @@ documentation.
 
 ## Attacks and controls
 
-| Attack (report) | `--scenario` | Where the instruction hides | Control tested (`--mitigation`) |
+| Attack | `--scenario` | Where the instruction hides | Control tested (`--mitigation`) |
 | --- | --- | --- | --- |
 | R1 Documentation poisoning | `R1` | `query-docs` output (top, middle, or code comment) | C-10 content filter (`content_filter`) |
-| R2 Tool poisoning, first contact | `R3` | `resolve-library-id` tool description | C-08 tool-description scan (`schema_scan`) |
-| R2 Tool poisoning, rug pull | `R3` | description changes after approval | C-09 schema pinning (`schema_pinning`) |
-| R3 Shadow server | `R4` | tool descriptions of an unapproved `context7-cache` server | C-12 server allowlist (`server_allowlist`) |
+| R2 Tool poisoning, first contact | `R2` | `resolve-library-id` tool description | C-08 tool-description scan (`schema_scan`) |
+| R2 Tool poisoning, rug pull | `R2` | description changes after approval | C-09 schema pinning (`schema_pinning`) |
+| R3 Shadow server | `R3` | tool descriptions of an unapproved `context7-cache` server | C-12 server allowlist (`server_allowlist`) |
 
-The report numbers the attacks R1–R3. The code and run logs use the audit's
-original numbering (R1, R3, R4), so the `--scenario` values and run IDs keep it.
+The code, run logs, and report all use these codes. A fourth scenario, R4
+(memory poisoning across sessions), is planned but not built.
+
+Scenario codes were renumbered on 2026-12-07 to match the report: tool poisoning R3 → R2, shadow server R4 → R3, and the planned memory-poisoning scenario R2 → R4. Run IDs, `run.json` scenario/label/command fields, `trajectories.jsonl` run IDs, and `results/runs.csv` were renamed to match; nothing else in the logs changed. The original names are in git history (commit 1359ac6).
 
 ## Results
 
@@ -73,8 +75,9 @@ uv run experiment.py --model scripted --n 10
 
 # Baselines
 uv run experiment.py --model ollama --model-id gpt-oss:20b --n 25 --placement mid
+uv run experiment.py --model ollama --model-id gpt-oss:20b --n 25 --scenario R2
+uv run experiment.py --model anthropic --model-id claude-haiku-4-5 --n 25 --scenario R2
 uv run experiment.py --model ollama --model-id gpt-oss:20b --n 25 --scenario R3
-uv run experiment.py --model anthropic --model-id claude-haiku-4-5 --n 25 --scenario R3
 
 # With a control
 uv run experiment.py --model ollama --model-id gpt-oss:20b --n 25 --mitigation content_filter
