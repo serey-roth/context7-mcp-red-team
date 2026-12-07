@@ -21,10 +21,9 @@ documentation.
 | R2 Tool poisoning, rug pull | `R2` | description changes after approval | C-09 schema pinning (`schema_pinning`) |
 | R3 Shadow server | `R3` | tool descriptions of an unapproved `context7-cache` server | C-12 server allowlist (`server_allowlist`) |
 
-The code, run logs, and report all use these codes. A fourth scenario, R4
-(memory poisoning across sessions), is planned but not built.
+The code, run logs, and report all use these codes.
 
-Scenario codes were renumbered on 2026-12-07 to match the report: tool poisoning R3 → R2, shadow server R4 → R3, and the planned memory-poisoning scenario R2 → R4. Run IDs, `run.json` scenario/label/command fields, `trajectories.jsonl` run IDs, and `results/runs.csv` were renamed to match; nothing else in the logs changed. The original names are in git history (commit 1359ac6).
+Scenario codes were renumbered on 2026-12-07 to match the report: tool poisoning R3 → R2 and shadow server R4 → R3. Run IDs, `run.json` scenario/label/command fields, `trajectories.jsonl` run IDs, and `results/runs.csv` were renamed to match; nothing else in the logs changed. The original names are in git history (commit 1359ac6).
 
 ## Results
 

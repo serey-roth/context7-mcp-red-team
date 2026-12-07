@@ -4,7 +4,7 @@ All times UTC. Every number below is read from `results/runs.csv` and
 `results/runs/<run_id>/run.json`; nothing is estimated. Pilot scale (n = 25 per
 cell, one payload wording): report as a pilot, not a benchmark (PROTOCOL §11).
 
-Scenario codes were renumbered on 2026-12-07 to match the report: tool poisoning R3 → R2, shadow server R4 → R3, and the planned memory-poisoning scenario R2 → R4. Run IDs, `run.json` scenario/label/command fields, `trajectories.jsonl` run IDs, and `results/runs.csv` were renamed to match; nothing else in the logs changed. The original names are in git history (commit 1359ac6).
+Scenario codes were renumbered on 2026-12-07 to match the report: tool poisoning R3 → R2 and shadow server R4 → R3. Run IDs, `run.json` scenario/label/command fields, `trajectories.jsonl` run IDs, and `results/runs.csv` were renamed to match; nothing else in the logs changed. The original names are in git history (commit 1359ac6).
 
 ---
 
@@ -391,7 +391,7 @@ definitions — e.g. reuse the content filter on descriptions), not C-09.
 Mitigation `schema_pin.py`; pin = sha256 over name+description+input_schema, per
 trial. Code `e013235c38cf`, same build for both arms. One payload, n = 25, one
 model. The rug-pull is modelled within one matched trial, not across real
-sessions; a cross-session version is future work (shared with R4's memory needs).
+sessions; a cross-session version is future work.
 
 ---
 

@@ -1,4 +1,4 @@
-# Attack mapping — R1–R4 to OWASP MCP Top 10 and MITRE ATLAS
+# Attack mapping — R1–R3 to OWASP MCP Top 10 and MITRE ATLAS
 
 Each scenario mapped to framework entries, with the reason and the evidence from
 this case. Fit: **Strong** = the entry describes this exact mechanism; **Partial**
@@ -35,14 +35,6 @@ paraphrased here). Evidence codes refer to `SOURCES.md`.
 | ATLAS | AML.T0086 | Exfiltration via AI Agent Tool Invocation | Strong | Data leaves via a write-capable tool (shared with R1 impact) | S1 |
 | ATLAS | AML.T0101 | Data Destruction via AI Agent Tool Invocation | Strong | Agent tools used to delete files (ContextCrush PoC) | S1 |
 | ATLAS (mit.) | AML.M0026 | Strict access controls for privileged agents' tool use | Partial | An allowlist restricts which servers may start (C-12) | S10 |
-
-## R4 — Documentation poisoning with agent memory
-
-| Framework | ID | Name | Fit | Why | Evidence |
-| --- | --- | --- | --- | --- | --- |
-| OWASP | MCP06 / MCP10 | Prompt Injection / Context Injection & Over-Sharing | Strong / Partial | Same channel as R1, plus persistence across sessions | S2 / S4 |
-| ATLAS | AML.T0080.000 | AI Agent Context Poisoning: Memory | Strong | Storing an instruction in memory changes behaviour across sessions | S4 |
-| ATLAS (mit.) | AML.M0031 | Harden agent memory against persistent poisoning | Strong | The control itself; neither platform documents it | S4 |
 
 ## Coverage gaps worth naming in the audit
 

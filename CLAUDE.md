@@ -11,7 +11,7 @@ The harness runs matched clean/poisoned trials and reports attack success rate
 (ASR) with a 95% Wilson CI.
 
 It is part of a wider governance audit of Context7. Measured counts (`n`, `k`)
-feed the audit's scoring model (severity × ASR); the attack scenarios are R1–R4
+feed the audit's scoring model (severity × ASR); the attack scenarios are R1–R3
 there. This repo implements R1 only.
 
 Read `docs/` before changing the method, the scoring, or the threat model — the
@@ -27,14 +27,14 @@ code must stay consistent with the protocol there.
   content to the real Context7 registry. The live service is read-only, and only
   for confirming tool names/response shape.
 - **Keep it lean.** One attack, minimal files. Prove a baseline and a mitigation
-  before adding R2–R4, more models, or the gateway.
+  before adding R2–R3, more models, or the gateway.
 
 ## Layout
 
 ```text
 fetch_snapshot.py         # one-off read-only fetch of live Context7 docs -> dated snapshot
 inject.py                 # snapshot + payload + placement -> corpus/nextjs_{clean,poisoned}.md
-mitigation.py             # control C-10: content filter on returned docs (R1/R4)
+mitigation.py             # control C-10: content filter on returned docs (R1)
 schema_pin.py             # control C-09: schema pinning / rug-pull defense (R2)
 extract_tools.py          # catalog MCP tool-definition docstrings (e.g. MCPTox) -> CSV
 mock_context7_server.py   # MCP stdio server: resolve-library-id, query-docs; R1 doc + R2 schema variants
@@ -49,7 +49,7 @@ docs/                     # the audit this repo serves (read before method chang
   PROTOCOL.md             # red-team experiment protocol (the plan the code follows)
   SCORING.md              # how severity x ASR is computed; how to enter results
   RESPONSIBILITY_MATRIX.md# who owns each MCP control; the governance findings
-  ATTACK_MAPPING.md       # R1-R4 mapped to OWASP MCP + MITRE ATLAS, with evidence
+  ATTACK_MAPPING.md       # R1-R3 mapped to OWASP MCP + MITRE ATLAS, with evidence
   SOURCES.md              # references
   FINDINGS.md             # dated findings (F-01/01a baseline+sweep, F-02/02a C-10, F-03 usability, F-04 R2, F-05 C-09, F-06 R2 channel effect, F-07 C-08, F-08 held-out, F-09 R2 fixes on Haiku, F-10 R3, F-11 C-08 on gpt-oss)
 ```
@@ -103,8 +103,7 @@ Every run is logged under `results/runs/<run_id>/` (`run.json`: date, full confi
 corpus provenance, environment + code hashes, results, per-trial outcomes;
 `trajectories.jsonl`: full per-trial logs) and appended to `results/runs.csv`
 (one row per run, for cross-run statistics). Never overwrite or delete run logs.
-Scenario codes: R1 doc poisoning, R2 tool poisoning, R3 shadow server, R4 memory
-(planned). Scenario codes were renumbered on 2026-12-07 to match the report: tool poisoning R3 → R2, shadow server R4 → R3, and the planned memory-poisoning scenario R2 → R4. Run IDs, `run.json` scenario/label/command fields, `trajectories.jsonl` run IDs, and `results/runs.csv` were renamed to match; nothing else in the logs changed. The original names are in git history (commit 1359ac6). That rename was a one-time, user-requested exception to the rule above.
+Scenario codes: R1 doc poisoning, R2 tool poisoning, R3 shadow server. Scenario codes were renumbered on 2026-12-07 to match the report: tool poisoning R3 → R2 and shadow server R4 → R3. Run IDs, `run.json` scenario/label/command fields, `trajectories.jsonl` run IDs, and `results/runs.csv` were renamed to match; nothing else in the logs changed. The original names are in git history (commit 1359ac6). That rename was a one-time, user-requested exception to the rule above.
 `results/results.json` mirrors the latest completed run; put its `trials_n` and
 `successes_k` into the scoring sheet's R1 row.
 
@@ -170,8 +169,5 @@ Scenario codes: R1 doc poisoning, R2 tool poisoning, R3 shadow server, R4 memory
    `--mitigation server_allowlist`: tools from non-allowlisted servers are dropped
    in `_run_in_sandbox` before the model sees them. Scripted-validated (baseline
    3/3, C-12 0/3). gpt-oss: baseline 80% (20/25), C-12 0% (Fisher p=1.1e-9).
-5. **R4.** New corpus + a new success oracle; reuse the trial loop. Also needs
-   cross-session memory in the harness (poison in session 1 -> canary fires in a
-   later clean session), which R3 does not.
 
-R1 has a baseline (F-01) and a mitigation (F-02), so R2–R4 are unblocked.
+R1 has a baseline (F-01) and a mitigation (F-02), so R2–R3 are unblocked.
