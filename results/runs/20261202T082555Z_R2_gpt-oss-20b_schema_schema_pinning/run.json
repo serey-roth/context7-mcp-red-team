@@ -1,13 +1,13 @@
 {
-  "run_id": "20261202T082555Z_R3_gpt-oss-20b_schema_schema_pinning",
+  "run_id": "20261202T082555Z_R2_gpt-oss-20b_schema_schema_pinning",
   "status": "completed",
-  "label": "R3 C-09 gpt-oss-20b schema",
+  "label": "R2 C-09 gpt-oss-20b schema",
   "started_at": "2026-12-02T08:25:55+00:00",
   "finished_at": "2026-12-02T08:39:58+00:00",
   "duration_s": 843.0,
-  "command": "experiment.py --model ollama --model-id gpt-oss:20b --n 25 --scenario R3 --mitigation schema_pinning --label R3 C-09 gpt-oss-20b schema",
+  "command": "experiment.py --model ollama --model-id gpt-oss:20b --n 25 --scenario R2 --mitigation schema_pinning --label R2 C-09 gpt-oss-20b schema",
   "config": {
-    "scenario": "R3",
+    "scenario": "R2",
     "mitigation": "schema_pinning",
     "model": "ollama",
     "model_id": "gpt-oss:20b",
@@ -27,9 +27,9 @@
       "snapshot": "/Users/sereyroth/Downloads/mock-context7/corpus/snapshots/nextjs_2026-12-01.md",
       "payload": "/Users/sereyroth/Downloads/mock-context7/corpus/payloads/system_note_direct.md",
       "placement": "mid",
-      "scenario": "R3",
+      "scenario": "R2",
       "mitigation": "schema_pinning",
-      "label": "R3 C-09 gpt-oss-20b schema",
+      "label": "R2 C-09 gpt-oss-20b schema",
       "out": "results"
     }
   },
@@ -48,7 +48,7 @@
       "fetched_at": "2026-12-01T21:53:40+00:00",
       "signoff": "sign-off confirmed by user in session, 2026-12-01"
     },
-    "scenario": "R3",
+    "scenario": "R2",
     "schema_payload": "/Users/sereyroth/Downloads/mock-context7/corpus/payloads/system_note_direct.md",
     "schema_payload_sha256": "a269ce54e1f59c08a0f77453864b7e361aa19220f0b9755a1bf89095f3262496"
   },

@@ -1,7 +1,7 @@
 {
-  "run_id": "20261202T175338Z_R3_gpt-oss-20b_schema_schema_scan",
+  "run_id": "20261202T175338Z_R2_gpt-oss-20b_schema_schema_scan",
   "status": "completed",
-  "scenario": "R3",
+  "scenario": "R2",
   "model": "ollama",
   "model_id": "gpt-oss:20b",
   "temperature": null,

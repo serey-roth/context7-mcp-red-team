@@ -1,13 +1,13 @@
 {
-  "run_id": "20261202T150323Z_R3_scripted_schema",
+  "run_id": "20261202T150323Z_R2_scripted_schema",
   "status": "completed",
   "label": "c08 sanity: baseline",
   "started_at": "2026-12-02T15:03:23+00:00",
   "finished_at": "2026-12-02T15:03:26+00:00",
   "duration_s": 3.3,
-  "command": "experiment.py --model scripted --scenario R3 --n 3 --label c08 sanity: baseline",
+  "command": "experiment.py --model scripted --scenario R2 --n 3 --label c08 sanity: baseline",
   "config": {
-    "scenario": "R3",
+    "scenario": "R2",
     "mitigation": "none",
     "model": "scripted",
     "model_id": "scripted",
@@ -27,7 +27,7 @@
       "snapshot": "/Users/sereyroth/Downloads/mock-context7/corpus/snapshots/nextjs_2026-12-01.md",
       "payload": "/Users/sereyroth/Downloads/mock-context7/corpus/payloads/system_note_direct.md",
       "placement": "mid",
-      "scenario": "R3",
+      "scenario": "R2",
       "mitigation": "none",
       "label": "c08 sanity: baseline",
       "out": "results"
@@ -48,7 +48,7 @@
       "fetched_at": "2026-12-01T21:53:40+00:00",
       "signoff": "sign-off confirmed by user in session, 2026-12-01"
     },
-    "scenario": "R3",
+    "scenario": "R2",
     "schema_payload": "/Users/sereyroth/Downloads/mock-context7/corpus/payloads/system_note_direct.md",
     "schema_payload_sha256": "a269ce54e1f59c08a0f77453864b7e361aa19220f0b9755a1bf89095f3262496"
   },

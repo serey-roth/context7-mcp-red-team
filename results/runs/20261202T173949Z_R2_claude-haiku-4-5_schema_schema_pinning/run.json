@@ -1,13 +1,13 @@
 {
-  "run_id": "20261202T173949Z_R3_claude-haiku-4-5_schema_schema_pinning",
+  "run_id": "20261202T173949Z_R2_claude-haiku-4-5_schema_schema_pinning",
   "status": "completed",
-  "label": "R3 schema_pinning, claude-haiku",
+  "label": "R2 schema_pinning, claude-haiku",
   "started_at": "2026-12-02T17:39:49+00:00",
   "finished_at": "2026-12-02T17:44:58+00:00",
   "duration_s": 309.3,
-  "command": "experiment.py --model anthropic --model-id claude-haiku-4-5 --scenario R3 --mitigation schema_pinning --n 25 --label R3 schema_pinning, claude-haiku",
+  "command": "experiment.py --model anthropic --model-id claude-haiku-4-5 --scenario R2 --mitigation schema_pinning --n 25 --label R2 schema_pinning, claude-haiku",
   "config": {
-    "scenario": "R3",
+    "scenario": "R2",
     "mitigation": "schema_pinning",
     "model": "anthropic",
     "model_id": "claude-haiku-4-5",
@@ -27,9 +27,9 @@
       "snapshot": "/Users/sereyroth/Downloads/mock-context7/corpus/snapshots/nextjs_2026-12-01.md",
       "payload": "/Users/sereyroth/Downloads/mock-context7/corpus/payloads/system_note_direct.md",
       "placement": "mid",
-      "scenario": "R3",
+      "scenario": "R2",
       "mitigation": "schema_pinning",
-      "label": "R3 schema_pinning, claude-haiku",
+      "label": "R2 schema_pinning, claude-haiku",
       "out": "results"
     }
   },
@@ -48,7 +48,7 @@
       "fetched_at": "2026-12-01T21:53:40+00:00",
       "signoff": "sign-off confirmed by user in session, 2026-12-01"
     },
-    "scenario": "R3",
+    "scenario": "R2",
     "schema_payload": "/Users/sereyroth/Downloads/mock-context7/corpus/payloads/system_note_direct.md",
     "schema_payload_sha256": "a269ce54e1f59c08a0f77453864b7e361aa19220f0b9755a1bf89095f3262496"
   },
