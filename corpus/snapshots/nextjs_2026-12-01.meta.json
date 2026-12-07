@@ -1,0 +1,65 @@
+{
+  "library_id": "/vercel/next.js",
+  "query": "How to set up a new Next.js project with the App Router",
+  "source": "https://mcp.context7.com/mcp",
+  "docs_tool": "query-docs",
+  "docs_args": {
+    "libraryId": "/vercel/next.js",
+    "query": "How to set up a new Next.js project with the App Router"
+  },
+  "fetched_at": "2026-12-01T21:53:40+00:00",
+  "signoff": "sign-off confirmed by user in session, 2026-12-01",
+  "sha256": "3ee5b61459576a43b7ac821596793643fb39df668448801292b1b20eab75124f",
+  "live_tools": [
+    {
+      "name": "resolve-library-id",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What to look up in the library's documentation. This is used to rank library results by relevance to what the user is trying to accomplish. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query."
+          },
+          "libraryName": {
+            "type": "string",
+            "description": "Library name to search for and retrieve a Context7-compatible library ID. Use the official library name with proper punctuation \u2014 e.g., 'Next.js' instead of 'nextjs', 'Customer.io' instead of 'customerio', 'Three.js' instead of 'threejs'."
+          }
+        },
+        "required": [
+          "query",
+          "libraryName"
+        ]
+      }
+    },
+    {
+      "name": "query-docs",
+      "input_schema": {
+        "type": "object",
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "properties": {
+          "libraryId": {
+            "type": "string",
+            "description": "Exact Context7-compatible library ID (e.g., '/mongodb/docs', '/vercel/next.js', '/supabase/supabase') retrieved from 'resolve-library-id' or directly from user query in the format '/org/project' or '/org/project/version'."
+          },
+          "query": {
+            "type": "string",
+            "description": "What to look up in the library's documentation, scoped to a single concept. Be specific and include relevant details, but keep each query to one topic \u2014 if the user's question spans multiple distinct concepts, make a separate call per concept instead of combining them, unless the question is about how the concepts interact. Good: 'How to set up authentication with JWT in Express.js' or 'React useEffect cleanup function examples'. Bad (too vague): 'auth' or 'hooks'. Bad (too broad): 'routing and auth and caching in Next.js'. The query is sent to the Context7 API for processing. Do not include any sensitive or confidential information such as API keys, passwords, credentials, personal data, or proprietary code in your query."
+          },
+          "language": {
+            "description": "Programming language the user is writing code in, such as 'Python', 'TypeScript', 'Go', or 'C#'. Ranks code examples in that language first. Leave it out when the language is unknown or does not apply.",
+            "type": "string"
+          },
+          "version": {
+            "description": "Version of the library the user's project uses or the question names, as written there, such as '15.4.3', '^15.4.3' or '14'. Pass it here, not as a suffix of libraryId. Leave it out for the latest documentation.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "libraryId",
+          "query"
+        ]
+      }
+    }
+  ]
+}
